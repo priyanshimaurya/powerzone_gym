@@ -1,0 +1,56 @@
+{
+  "settings": {
+    "name": "Power Zone Gym",
+    "phone": "96993 50615",
+    "whatsapp": "919699350615",
+    "email": "Powerzonegym@gmail.com",
+    "address": "Sumati Sadan, Dominic Colony, Orlem, Malad West, Mumbai, Maharashtra 400064",
+    "instagram": "https://www.instagram.com/powerzone_gym_malad/",
+    "facebook": "https://www.facebook.com/powerzonegym.malad/",
+    "weekdayOpen": "06:00",
+    "weekdayClose": "23:00",
+    "sundayOpen": "08:00",
+    "sundayClose": "14:00"
+  },
+  "plans": [
+    { "kind": "gym", "tier": "Gold", "months": 1, "price": 4000, "order": 1 },
+    { "kind": "gym", "tier": "Gold", "months": 3, "price": 10000, "order": 2 },
+    { "kind": "gym", "tier": "Gold", "months": 6, "price": 12000, "order": 3 },
+    { "kind": "gym", "tier": "Gold", "months": 12, "price": 18000, "order": 4 },
+    { "kind": "gym", "tier": "Silver", "months": 1, "price": 3000, "order": 5 },
+    { "kind": "gym", "tier": "Silver", "months": 3, "price": 7500, "order": 6 },
+    { "kind": "gym", "tier": "Silver", "months": 6, "price": 10000, "order": 7 },
+    { "kind": "gym", "tier": "Silver", "months": 12, "price": 15000, "order": 8 },
+    { "kind": "pt", "tier": "Platinum", "months": 1, "price": 12000, "sessions": 24, "includes": "Kick boxing, functional training, diet plan", "order": 1 },
+    { "kind": "pt", "tier": "Gold", "months": 1, "price": 10000, "sessions": 24, "includes": "Functional training, diet plan", "order": 2 },
+    { "kind": "pt", "tier": "Silver", "months": 1, "price": 7000, "sessions": 12, "includes": "Functional training, diet plan", "order": 3 }
+  ],
+  "trainers": [
+    { "name": "Anthony", "role": "Trainer", "photo": "/img/trainers/anthony.webp", "order": 1 },
+    { "name": "Safrine", "role": "Women's trainer", "photo": "/img/trainers/safrine.webp", "order": 2 },
+    { "name": "Moses", "role": "Trainer", "photo": "/img/trainers/moses.webp", "order": 3 },
+    { "name": "Emmanue", "role": "Trainer", "photo": "/img/trainers/emmanue.webp", "order": 4 }
+  ],
+  "products": [
+    { "name": "Nitro-Tech 100% Whey Gold", "brand": "MuscleTech", "category": "Whey protein", "photo": "/img/products/muscletech-nitro-tech.webp", "order": 1 },
+    { "name": "Gold Standard 100% Whey", "brand": "Optimum Nutrition", "category": "Whey protein", "photo": "/img/products/on-gold-standard-whey.webp", "order": 2 },
+    { "name": "Prostar 100% Whey", "brand": "Ultimate Nutrition", "category": "Whey protein", "photo": "/img/products/ultimate-prostar-whey.webp", "order": 3 },
+    { "name": "ISO100 Hydrolyzed", "brand": "Dymatize", "category": "Whey protein", "photo": "/img/products/dymatize-iso100.webp", "order": 4 },
+    { "name": "Isopure Dutch Chocolate", "brand": "Isopure", "category": "Whey protein", "photo": "/img/products/isopure-whey.webp", "order": 5 },
+    { "name": "Iso Sensation 93", "brand": "Ultimate Nutrition", "category": "Whey protein", "photo": "/img/products/ultimate-iso-sensation.webp", "order": 6 },
+    { "name": "Platinum Whey", "brand": "Arcadian Nutrition", "category": "Whey protein", "photo": "/img/products/arcadian-platinum-whey.webp", "order": 7 },
+    { "name": "100% Isolate Whey, Kesar Pista", "brand": "Muscle Crush", "category": "Whey protein", "photo": "/img/products/muscle-crush-isolate.webp", "order": 8 },
+    { "name": "Serious Mass", "brand": "Optimum Nutrition", "category": "Mass gainer", "photo": "/img/products/on-serious-mass.webp", "order": 9 },
+    { "name": "Muscle Mass Gainer", "brand": "Labrada", "category": "Mass gainer", "photo": "/img/products/labrada-mass-gainer.webp", "order": 10 },
+    { "name": "Creatine Monohydrate", "brand": "Wellcore", "category": "Creatine", "photo": "/img/products/wellcore-creatine.webp", "order": 11 },
+    { "name": "Micronised Creatine Powder", "brand": "Optimum Nutrition", "category": "Creatine", "photo": "/img/products/on-creatine.webp", "order": 12 },
+    { "name": "Platinum 100% Creatine", "brand": "MuscleTech", "category": "Creatine", "photo": "/img/products/muscletech-creatine.webp", "order": 13 },
+    { "name": "Pro Performance Creatine", "brand": "GNC", "category": "Creatine", "photo": "/img/products/gnc-creatine.webp", "order": 14 },
+    { "name": "The Original 7g BCAA", "brand": "Xtend", "category": "Amino acids", "photo": "/img/products/xtend-bcaa.webp", "order": 15 },
+    { "name": "Glutamine Powder", "brand": "Optimum Nutrition", "category": "Amino acids", "photo": "/img/products/on-glutamine.webp", "order": 16 }
+  ],
+  "reviews": [
+    { "name": "Pratheeba Nadar", "text": "Safrine trainer is very sweet, humble and friendly in nature. Even if we are unable to do, she will coordinate with us in a polite manner and motivates. I will personally recommend this gym for girls.", "order": 1 },
+    { "name": "Stephi Nadar", "text": "It's a good gym, trainers are friendly as well.", "order": 2 }
+  ]
+}

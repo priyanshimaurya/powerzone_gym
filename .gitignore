@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.vercel
+server/uploads/*
+*.sql
+*.sql.gz
+*.zip

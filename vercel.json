@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "client/dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "shared/**"
+    }
+  },
+  "redirects": [
+    { "source": "/our-trainer", "destination": "/trainers", "permanent": true },
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/our-shop", "destination": "/supplements", "permanent": true },
+    { "source": "/shop", "destination": "/personal-training", "permanent": true },
+    { "source": "/__trashed", "destination": "/training", "permanent": true },
+    { "source": "/services", "destination": "/training", "permanent": true },
+    { "source": "/pricing", "destination": "/membership", "permanent": true },
+    { "source": "/faq", "destination": "/contact", "permanent": true },
+    { "source": "/blog", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/robots.txt", "destination": "/api/index.js" },
+    { "source": "/sitemap.xml", "destination": "/api/index.js" },
+    { "source": "/((?!assets/|img/|favicon.png|api/).*)", "destination": "/index.html" }
+  ]
+}
