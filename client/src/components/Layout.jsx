@@ -184,7 +184,6 @@ export default function Layout() {
                     <span>{s.email}</span>
                   </a>
                 </li>
-                <li><Link className="ft-admin-link" to="/admin">Staff admin portal →</Link></li>
               </ul>
             </div>
           </div>

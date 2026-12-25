@@ -38,7 +38,7 @@ export default function Enquiry() {
         <h3>{PREVIEW ? 'Preview only: nothing was sent' : 'Trial enquiry received'}</h3>
         <p>
           {PREVIEW
-            ? 'On the live website this enquiry goes straight to the admin panel.'
+            ? 'On the live website this enquiry goes straight to our team.'
             : `Thanks${sentInfo?.name ? `, ${sentInfo.name}` : ''}! Our team will call ${sentInfo?.mobile || 'you'} shortly. Need help sooner? Call ${s.phone}.`}
         </p>
         <div className="sent-actions">

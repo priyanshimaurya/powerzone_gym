@@ -3644,7 +3644,6 @@ body:has(.top nav.open) .wa-float {
   gap: 8px;
 }
 .ft-contact-links svg { color: var(--yellow); flex: none }
-.ft-admin-link { color: var(--yellow) !important; font-weight: 700 }
 
 @media (max-width: 980px) {
   .ft-grid { grid-template-columns: 1fr 1fr }

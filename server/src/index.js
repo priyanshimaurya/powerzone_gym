@@ -2,10 +2,6 @@ import { createApp } from './app.js'
 import { config } from './config.js'
 import { connectDB } from './db.js'
 
-if (!config.jwtSecret || config.jwtSecret.length < 32) {
-  console.error('Set JWT_SECRET in server/.env to a random string of at least 32 characters.')
-  process.exit(1)
-}
 try {
   await connectDB()
   console.log(`Connected to MySQL database "${config.db.database}" at ${config.db.host}:${config.db.port}`)

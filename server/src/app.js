@@ -4,10 +4,7 @@ import express from 'express'
 import cookieParser from 'cookie-parser'
 import compression from 'compression'
 import helmet from 'helmet'
-import { rateLimit } from 'express-rate-limit'
-import { login, logout } from './auth.js'
 import { config, ROOT } from './config.js'
-import { adminRoutes } from './routes/admin.js'
 import { publicRoutes } from './routes/public.js'
 
 const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared/pages.json')))
@@ -27,14 +24,11 @@ export function createApp() {
   api.use(express.json({ limit: '100kb' }))
   api.use((req, res, next) => { req.body ??= {}; next() })
   api.use(publicRoutes)
-  api.post('/login', rateLimit({ windowMs: 15 * 6e4, limit: 10, skipSuccessfulRequests: true, message: { error: 'Too many attempts. Try again in 15 minutes.' } }), login)
-  api.post('/logout', logout)
-  api.use('/admin', (req, res, next) => { res.set('Cache-Control', 'no-store'); next() }, adminRoutes)
   api.use((req, res) => res.status(404).json({ error: 'Not found' }))
   app.use('/api', api)
 
   app.use('/uploads/site', express.static(path.join(config.uploads, 'site'), { maxAge: '30d', index: false }))
-  app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: ${config.siteUrl}/sitemap.xml\n`))
+  app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /api\nSitemap: ${config.siteUrl}/sitemap.xml\n`))
   app.get('/sitemap.xml', (req, res) => res.type('xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).map((p) => `<url><loc>${config.siteUrl}${p}</loc></url>`).join('')}</urlset>`))
 
   const dist = path.join(ROOT, 'client/dist')
@@ -46,10 +40,9 @@ export function createApp() {
       if (req.method !== 'GET' && req.method !== 'HEAD') return next()
       const url = req.path.toLowerCase().replace(/\/+$/, '') || '/'
       if (moved[url]) return res.redirect(301, moved[url])
-      const admin = /^\/admin(\/|$)/.test(url)
       const page = pages[url]
-      const meta = page || { title: admin ? 'Admin | Power Zone Gym' : 'Page not found | Power Zone Gym', description: '' }
-      res.status(page || admin ? 200 : 404).set('Cache-Control', 'no-cache').type('html').send(template.replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, () => [
+      const meta = page || { title: 'Page not found | Power Zone Gym', description: '' }
+      res.status(page ? 200 : 404).set('Cache-Control', 'no-cache').type('html').send(template.replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, () => [
         `<title>${html(meta.title)}</title>`,
         page ? `<meta name="description" content="${html(meta.description)}"><link rel="canonical" href="${config.siteUrl}${url}"><meta property="og:title" content="${html(meta.title)}"><meta property="og:description" content="${html(meta.description)}"><meta property="og:image" content="${config.siteUrl}/img/og.jpg"><meta property="og:url" content="${config.siteUrl}${url}">` : '<meta name="robots" content="noindex">',
       ].join('')))
