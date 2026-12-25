@@ -9,18 +9,18 @@ import Modal from './Modal.jsx'
 
 export const TRAINING = [
   {
-    id: 'high-ropes',
-    img: '/img/training/high-ropes.jpg',
-    title: 'High ropes',
+    id: 'high-rocks',
+    img: '/img/training/high-rocks.jpg',
+    title: 'High Rocks',
     cat: 'Strength',
-    badge: 'New · High Ropes',
+    badge: 'New · High Rocks',
     featured: true,
     level: 'All levels',
     intensity: 5,
     kcal: '550–800 kcal/hr',
-    line: 'Overhead rope climbs, heavy battle ropes & grip strength conditioning.',
-    detail: 'Build explosive upper-body strength, iron grip, core stability, and lung power using overhead climbing ropes and heavy battle rope intervals under trainer supervision.',
-    highlights: ['Overhead climbing & battle ropes', 'Explosive grip & core power', 'High-calorie HIIT intervals', 'Trainer-guided safe progressions'],
+    line: 'Functional race-style endurance, battle ropes & explosive conditioning.',
+    detail: 'Build race-ready stamina, iron grip, core stability, and explosive strength with High Rocks style intervals — combining functional rigs, sled/carry conditioning, and heavy rope circuits under trainer supervision.',
+    highlights: ['Functional strength & endurance', 'High Rocks style HIIT circuits', 'High-calorie metabolic burn', 'Trainer-guided safe progressions'],
   },
   {
     id: 'strength',
@@ -60,7 +60,7 @@ export const TRAINING = [
   },
   {
     id: 'crossfit',
-    img: '/img/training/crossfit.webp',
+    img: '/img/training/crossfit.jpg',
     title: 'CrossFit',
     cat: 'Strength',
     level: 'Intermediate',
@@ -401,8 +401,8 @@ const FAQS = [
     cta: ['Book a free trial', '/contact#enquiry'],
   },
   {
-    q: 'Is High Ropes training included?',
-    a: 'Yes — our High Ropes zone (overhead climbing & battle rope intervals) is available with trainer-guided progressions to build explosive grip, core strength, and stamina.',
+    q: 'Is High Rocks training included?',
+    a: 'Yes — our High Rocks zone (functional endurance, race-style circuits & heavy rope intervals) is available with trainer-guided progressions to build stamina, grip, and core strength.',
     cat: 'Training',
     cta: ['Explore training programs', '/training'],
   },
@@ -482,7 +482,7 @@ export function FaqSection() {
         <div className="faq-aside">
           <span className="section-kicker dark">Good to know</span>
           <h2 id="faq-heading">Frequently asked questions</h2>
-          <p className="faq-intro">Quick answers about trials, High Ropes, timings, women’s coaching, and facilities at our Orlem gym.</p>
+          <p className="faq-intro">Quick answers about trials, High Rocks, timings, women’s coaching, and facilities at our Orlem gym.</p>
 
           <label className="faq-search">
             <span className="sr-only">Search frequently asked questions</span>

@@ -18,7 +18,7 @@ function getSessionId() {
 const QUICK = [
   'Membership prices',
   'Full address & landmark',
-  'High Ropes',
+  'High Rocks',
   'Timings & 24/7',
   'Personal Training',
   'Women’s trainer',
@@ -53,7 +53,7 @@ function buildIntents(site) {
         'know more', 'more info', 'what can you do', 'what do you know',
       ],
       reply: {
-        text: 'Sure, go ahead! What would you like to ask? 😊\n\nI can help with membership prices, exact address & landmarks, High Ropes, 24/7 timings, trainers, diet plans, parking, discounts, or supplements.',
+        text: 'Sure, go ahead! What would you like to ask? 😊\n\nI can help with membership prices, exact address & landmarks, High Rocks, 24/7 timings, trainers, diet plans, parking, discounts, or supplements.',
         links: [{ label: 'Book a free trial', to: '/contact#enquiry' }],
       },
     },
@@ -61,7 +61,7 @@ function buildIntents(site) {
       id: 'identity',
       keys: ['who are you', 'what are you', 'your name', 'are you human', 'real person', 'are you a bot', 'chatbot', 'virtual assistant'],
       reply: {
-        text: 'I’m the Power Zone Gym Assistant! I can give you instant info on prices, address, High Ropes, trainers, timings, diet, and more. For anything specific, I’ll connect you straight to our team on WhatsApp.',
+        text: 'I’m the Power Zone Gym Assistant! I can give you instant info on prices, address, High Rocks, trainers, timings, diet, and more. For anything specific, I’ll connect you straight to our team on WhatsApp.',
       },
     },
     {
@@ -92,7 +92,7 @@ function buildIntents(site) {
       keys: ['hi', 'hii', 'hello', 'hey', 'namaste', 'hlo', 'yo', 'good morning', 'good evening', 'good afternoon', 'salaam', 'helo'],
       exactOnly: true,
       reply: {
-        text: 'Hey! Welcome to Power Zone Gym — Orlem’s newly renovated 3,000 sq. ft. fitness center, open 24/7. Ask me anything about prices, exact address, High Ropes, trainers, timings, diet, or trials!',
+        text: 'Hey! Welcome to Power Zone Gym — Orlem’s newly renovated 3,000 sq. ft. fitness center, open 24/7. Ask me anything about prices, exact address, High Rocks, trainers, timings, diet, or trials!',
         links: [{ label: 'Book a free trial', to: '/contact#enquiry' }],
       },
     },
@@ -132,13 +132,13 @@ function buildIntents(site) {
       },
     },
     {
-      id: 'high-ropes',
-      keys: ['high rope', 'high ropes', 'rope', 'ropes', 'battle rope', 'battle ropes', 'climb', 'climbing rope', 'grip', 'overhead rope'],
+      id: 'high-rocks',
+      keys: ['high rock', 'high rocks', 'hyrox', 'highrocks', 'functional race', 'sled', 'battle rope', 'endurance', 'race training', 'rope', 'ropes'],
       reply: {
-        text: 'Yes! Our newly added High Ropes zone features overhead climbing ropes & heavy battle rope intervals — great for explosive upper-body strength, iron grip, core stability, and burning 550–800 kcal/hr with safe trainer-guided progressions.',
+        text: 'Yes! Our newly added High Rocks zone combines high-intensity endurance conditioning, functional strength stations, sled/carry work, and battle rope intervals — great for stamina, core power, and burning 550–800 kcal/hr with safe trainer-guided progressions.',
         links: [
-          { label: 'Explore High Ropes', to: '/training' },
-          { label: 'Try High Ropes', to: '/contact#enquiry', state: { interest: 'High Ropes training' } },
+          { label: 'Explore High Rocks', to: '/training' },
+          { label: 'Try High Rocks', to: '/contact#enquiry', state: { interest: 'High Rocks training' } },
         ],
       },
     },
@@ -159,9 +159,10 @@ function buildIntents(site) {
         'price', 'prices', 'pricing', 'cost', 'fee', 'fees', 'charge', 'charges', 'kitna', 'kitne', 'paisa',
         'membership', 'gold', 'silver', 'plan', 'plans', 'monthly', 'quarterly', 'half yearly', 'yearly', 'annual',
         '1 month', '3 month', '6 month', '12 month', 'rate', 'rates', 'budget', 'affordable', 'cheap', 'expensive', 'difference',
+        'day pass', '1 day', 'one day', 'single day', 'daily', 'drop in', 'drop-in', 'opt',
       ],
       reply: {
-        text: `Here are our current membership rates (3,000 sq. ft. newly renovated floor, open 24/7):\n${priceSummary}\n\n• Gold includes full floor, High Ropes, CrossFit, Zumba, yoga, steam & lockers.\n• Silver covers full strength/cardio floor, trainers, lockers & parking.\nLonger plans save up to 63% vs monthly!`,
+        text: `Here are our current membership rates (3,000 sq. ft. newly renovated floor, open 24/7):\n${priceSummary}\n\n• OPT: ₹3,000\n• 1 Day Pass: ₹500\n\n• Gold includes full floor, High Rocks, CrossFit, Zumba, yoga, steam & lockers.\n• Silver covers full strength/cardio floor, trainers, lockers & parking.\nLonger plans unlock huge savings vs monthly!`,
         links: [
           { label: 'Compare Gold vs Silver', to: '/membership' },
           { label: 'Book a free trial', to: '/contact#enquiry', state: { interest: 'Gym membership' } },
@@ -221,7 +222,7 @@ function buildIntents(site) {
       id: 'owner',
       keys: ['owner', 'founder', 'raj', 'who owns', 'who runs', 'malik', 'about', 'history', 'years', 'old', 'renovated', 'size', 'sqft', 'sq ft', 'area', 'floor', 'big'],
       reply: {
-        text: 'Power Zone Gym is owned by Raj and has been serving Orlem, Malad West for 5+ years. We recently renovated into a spacious 3,000 sq. ft. fitness center — open 24/7 with modern equipment, High Ropes, trainers, and honest neighbourhood pricing.',
+        text: 'Power Zone Gym is owned by Raj and has been serving Orlem, Malad West for 5+ years. We recently renovated into a spacious 3,000 sq. ft. fitness center — open 24/7 with modern equipment, High Rocks, trainers, and honest neighbourhood pricing.',
         links: [{ label: 'Read our story', to: '/about' }],
       },
     },
@@ -229,7 +230,7 @@ function buildIntents(site) {
       id: 'facilities',
       keys: ['facility', 'facilities', 'amenity', 'amenities', 'parking', 'park', 'bike', 'car', 'scooter', 'locker', 'lockers', 'steam', 'sauna', 'shower', 'bath', 'washroom', 'toilet', 'changing', 'cctv', 'ac', 'air condition', 'music', 'ventilation', 'water', 'drinking', 'machine', 'equipment', 'dumbbell', 'treadmill'],
       reply: {
-        text: 'Included in our newly renovated 3,000 sq. ft. gym:\n• Modern strength machines, squat racks, cables, dumbbells & cardio\n• High Ropes & functional CrossFit rig\n• Steam & shower room\n• Secure lockers & changing area\n• Free two- & four-wheeler parking\n• CCTV security & well-ventilated floor',
+        text: 'Included in our newly renovated 3,000 sq. ft. gym:\n• Modern strength machines, squat racks, cables, dumbbells & cardio\n• High Rocks & functional CrossFit rig\n• Steam & shower room\n• Secure lockers & changing area\n• Free two- & four-wheeler parking\n• CCTV security & well-ventilated floor',
         links: [{ label: 'See all training & facilities', to: '/training' }],
       },
     },
@@ -237,7 +238,7 @@ function buildIntents(site) {
       id: 'classes',
       keys: ['zumba', 'yoga', 'crossfit', 'kickboxing', 'kick boxing', 'boxing', 'cardio', 'strength', 'class', 'classes', 'batch', 'group', 'dance', 'mobility', 'stretch', 'stretching', 'flexibility', 'functional', 'hiit', 'program', 'programs'],
       reply: {
-        text: 'We offer 10+ programs under one roof:\n• High Ropes\n• Strength & Weight Training\n• Cardio & HIIT\n• Zumba dance workouts\n• CrossFit circuits\n• Kick Boxing\n• Yoga & Mobility\n• Personal Training & Nutrition Consulting\n\nAsk at the front desk or WhatsApp for today’s group class batch timings!',
+        text: 'We offer 10+ programs under one roof:\n• High Rocks\n• Strength & Weight Training\n• Cardio & HIIT\n• Zumba dance workouts\n• CrossFit circuits\n• Kick Boxing\n• Yoga & Mobility\n• Personal Training & Nutrition Consulting\n\nAsk at the front desk or WhatsApp for today’s group class batch timings!',
         links: [
           { label: 'Explore all programs', to: '/training' },
           { label: 'Ask class timings', href: waLink(s, 'Hi, please share Zumba, Yoga and Kick Boxing batch timings.') },
@@ -248,7 +249,7 @@ function buildIntents(site) {
       id: 'goals',
       keys: ['fat loss', 'weight loss', 'lose weight', 'belly', 'slim', 'lean', 'cut', 'vajan kam', 'patla', 'weight gain', 'gain weight', 'bulk', 'muscle', 'build muscle', 'bodybuilding', 'transformation', 'six pack', 'abs', 'tone', 'toning', 'stamina', 'fitness'],
       reply: {
-        text: 'Yes! Whether your goal is fat loss, muscle gain, toning, or stamina, we combine structured strength workouts, High Ropes/cardio conditioning, and practical Indian nutrition guidance.\n\nTry our interactive BMI, Calorie, Water & Weekly Routine Planner right on the home page!',
+        text: 'Yes! Whether your goal is fat loss, muscle gain, toning, or stamina, we combine structured strength workouts, High Rocks/cardio conditioning, and practical Indian nutrition guidance.\n\nTry our interactive BMI, Calorie, Water & Weekly Routine Planner right on the home page!',
         links: [
           { label: 'Book a goal assessment', to: '/contact#enquiry', state: { interest: 'Fat loss / Muscle building' } },
           { label: 'View PT packages', to: '/personal-training' },
@@ -390,7 +391,7 @@ function replyFor(raw, site) {
   if (!scored.length) {
     return {
       topic: 'general',
-      text: 'Could you share a bit more detail? You can ask me about membership prices, exact address & landmarks, High Ropes, 24/7 timings, trainers, diet, parking, discounts, or supplements — or reach our front desk directly below.',
+      text: 'Could you share a bit more detail? You can ask me about membership prices, exact address & landmarks, High Rocks, 24/7 timings, trainers, diet, parking, discounts, or supplements — or reach our front desk directly below.',
       links: [
         { label: 'Ask on WhatsApp', href: waLink(s, `Hi Power Zone Gym, ${raw}`) },
         { label: `Call ${s.phone}`, href: `tel:+${s.whatsapp}` },
@@ -428,7 +429,7 @@ export default function ChatBot() {
     {
       id: 1,
       from: 'bot',
-      text: 'Hi! I’m the Power Zone Gym assistant. Ask me anything — membership fees, exact address & landmarks, High Ropes, 24/7 timings, trainers, diet, parking, discounts, or supplements!',
+      text: 'Hi! I’m the Power Zone Gym assistant. Ask me anything — membership fees, exact address & landmarks, High Rocks, 24/7 timings, trainers, diet, parking, discounts, or supplements!',
       links: [{ label: 'Book a free trial', to: '/contact#enquiry' }],
     },
   ])
@@ -556,7 +557,7 @@ export default function ChatBot() {
             <input
               ref={inputRef}
               type="text"
-              placeholder="Ask anything — address, fees, diet…"
+              placeholder="Ask anything — fees, High Rocks, address…"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength="300"

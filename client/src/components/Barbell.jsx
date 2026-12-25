@@ -43,8 +43,9 @@ export default function Barbell({ showCompare = true }) {
               <label key={p.months}>
                 <input type="radio" name="months" checked={p === plan} onChange={() => setMonths(p.months)} />
                 <span>
-                  {span(p.months)}
-                  {p.months === 12 && <em className="mini-tag">Best value</em>}
+                  <em className="dur-long">{span(p.months)}</em>
+                  <em className="dur-short">{p.months} mo</em>
+                  {p.months === 12 && <em className="mini-tag">Best</em>}
                 </span>
               </label>
             ))}
@@ -81,6 +82,11 @@ export default function Barbell({ showCompare = true }) {
             <Link className="btn" to="/contact#enquiry" state={{ interest: `${t} membership, ${span(plan.months)}` }}>
               Lock in this plan
             </Link>
+          </div>
+          <div className="barbell-extras">
+            <span>Also available:</span>
+            <Link to="/contact#enquiry" state={{ interest: 'OPT (₹3,000)' }}>OPT — <strong>₹3,000</strong></Link>
+            <Link to="/contact#enquiry" state={{ interest: '1 Day Pass (₹500)' }}>1-Day Pass — <strong>₹500</strong></Link>
           </div>
         </>
       ) : (

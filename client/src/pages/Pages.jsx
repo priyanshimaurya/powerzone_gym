@@ -50,7 +50,7 @@ export const Contact = () => <Visit heading="h1" />
 
 const PERKS = [
   ['Full gym floor', 'Weights, racks, cables & cardio'],
-  ['High Ropes zone', 'Overhead climbs & battle ropes'],
+  ['High Rocks zone', 'Functional circuits & endurance'],
   ['Floor trainers', 'Form checks on every shift'],
   ['Steam & shower', 'Recover after hard sessions'],
   ['Secure lockers', 'Keep gear safe while training'],
@@ -109,7 +109,7 @@ export function Membership() {
               const savePct = p && oneMo && save > 0 ? Math.round((save / (oneMo.price * activeMonths)) * 100) : 0
               const isGold = idx === 0
               const features = isGold
-                ? ['Full gym floor & cardio zone', 'High Ropes, CrossFit & functional rig', 'Zumba, yoga & group classes', 'Steam, shower, lockers & free parking', 'Floor trainer guidance every shift']
+                ? ['Full gym floor & cardio zone', 'High Rocks, CrossFit & functional rig', 'Zumba, yoga & group classes', 'Steam, shower, lockers & free parking', 'Floor trainer guidance every shift']
                 : ['Full gym floor & cardio zone', 'Strength & weight training access', 'Floor trainer form guidance', 'Lockers & free parking included', 'Flexible timing (6 AM – 11 PM)']
 
               return (
@@ -152,6 +152,34 @@ export function Membership() {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="wrap quick-passes-wrap reveal" aria-label="Single-day and OPT passes">
+        <div className="quick-passes">
+          <article className="qp-card">
+            <div>
+              <span className="qp-label">Quick Option</span>
+              <h3>OPT</h3>
+              <p>Ask at the front desk for full details and schedule availability.</p>
+            </div>
+            <div className="qp-right">
+              <strong>₹3,000</strong>
+              <Link className="btn dark btn-sheen" to="/contact#enquiry" state={{ interest: 'OPT (₹3,000)' }}>Enquire →</Link>
+            </div>
+          </article>
+
+          <article className="qp-card qp-card-accent">
+            <div>
+              <span className="qp-label">Drop-in Access</span>
+              <h3>1 Day Pass</h3>
+              <p>Train for a single day on our newly renovated 3,000 sq. ft. floor.</p>
+            </div>
+            <div className="qp-right">
+              <strong>₹500</strong>
+              <Link className="btn btn-sheen" to="/contact#enquiry" state={{ interest: '1 Day Pass (₹500)' }}>Book Day Pass →</Link>
+            </div>
+          </article>
         </div>
       </section>
 

@@ -13,14 +13,14 @@
     "sundayClose": "14:00"
   },
   "plans": [
-    { "kind": "gym", "tier": "Gold", "months": 1, "price": 4000, "order": 1 },
-    { "kind": "gym", "tier": "Gold", "months": 3, "price": 10000, "order": 2 },
-    { "kind": "gym", "tier": "Gold", "months": 6, "price": 12000, "order": 3 },
-    { "kind": "gym", "tier": "Gold", "months": 12, "price": 18000, "order": 4 },
-    { "kind": "gym", "tier": "Silver", "months": 1, "price": 3000, "order": 5 },
-    { "kind": "gym", "tier": "Silver", "months": 3, "price": 7500, "order": 6 },
-    { "kind": "gym", "tier": "Silver", "months": 6, "price": 10000, "order": 7 },
-    { "kind": "gym", "tier": "Silver", "months": 12, "price": 15000, "order": 8 },
+    { "kind": "gym", "tier": "Gold", "months": 1, "price": 4999, "order": 1 },
+    { "kind": "gym", "tier": "Gold", "months": 3, "price": 9999, "order": 2 },
+    { "kind": "gym", "tier": "Gold", "months": 6, "price": 12999, "order": 3 },
+    { "kind": "gym", "tier": "Gold", "months": 12, "price": 15999, "order": 4 },
+    { "kind": "gym", "tier": "Silver", "months": 1, "price": 3999, "order": 5 },
+    { "kind": "gym", "tier": "Silver", "months": 3, "price": 6999, "order": 6 },
+    { "kind": "gym", "tier": "Silver", "months": 6, "price": 9999, "order": 7 },
+    { "kind": "gym", "tier": "Silver", "months": 12, "price": 12999, "order": 8 },
     { "kind": "pt", "tier": "Platinum", "months": 1, "price": 12000, "sessions": 24, "includes": "Kick boxing, functional training, diet plan", "order": 1 },
     { "kind": "pt", "tier": "Gold", "months": 1, "price": 10000, "sessions": 24, "includes": "Functional training, diet plan", "order": 2 },
     { "kind": "pt", "tier": "Silver", "months": 1, "price": 7000, "sessions": 12, "includes": "Functional training, diet plan", "order": 3 }

@@ -35,7 +35,7 @@ const PLANS = {
       ['Tue', 'Kick Boxing', 'Pads, footwork & core burn', '50 min'],
       ['Wed', 'Lower Body', 'Squats, lunges & glutes', '55 min'],
       ['Thu', 'Zumba', 'High-energy dance cardio', '45 min'],
-      ['Fri', 'High Ropes', 'Overhead ropes & HIIT burn', '45 min'],
+      ['Fri', 'High Rocks', 'Functional circuits & HIIT burn', '45 min'],
       ['Sat', 'Cardio + Core', 'Cycling intervals & abs', '40 min'],
       ['Sun', 'Recovery', 'Yoga flow or rest day', '30 min'],
     ],

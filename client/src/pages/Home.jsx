@@ -51,7 +51,7 @@ export default function Home() {
             No excuses.<br />
             <span className="hero-accent">Only results.</span>
           </h1>
-          <p className="hero-in d3">Power Zone Gym is Orlem’s newly renovated <strong>3,000 sq. ft. fitness center</strong> — open <strong>24/7</strong> with strength training, <strong>High Ropes</strong>, cardio, Zumba, yoga, and kick boxing.</p>
+          <p className="hero-in d3">Power Zone Gym is Orlem’s newly renovated <strong>3,000 sq. ft. fitness center</strong> — open <strong>24/7</strong> with strength training, <strong>High Rocks</strong>, cardio, Zumba, yoga, and kick boxing.</p>
           <p className="acts hero-in d4">
             <Link className="btn dark btn-sheen" to="/contact#enquiry">Book a free trial →</Link>
             <Link className="ghost-link" to="/membership">Explore membership prices</Link>

@@ -2,7 +2,7 @@ const ITEMS = [
   'Newly Renovated',
   '3,000 Sq. Ft. Fitness Center',
   'Open 24/7',
-  'High Ropes',
+  'High Rocks',
   'Strength Training',
   'Zumba Classes',
   'CrossFit Circuits',
