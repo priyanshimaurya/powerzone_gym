@@ -106,7 +106,7 @@ export default function Layout() {
               <Link to="/" aria-label="Power Zone Gym home">
                 <img src={asset('/img/logo.png')} alt="Power Zone Gym" width="360" height="144" />
               </Link>
-              <p className="ft-tag">Newly renovated 3,000 sq. ft. gym — strength, High Rocks, cardio, Zumba, yoga, and kick boxing with trainers on shift.</p>
+              <p className="ft-tag">Newly renovated 3,000 sq. ft. gym — strength, HYROX, cardio, Zumba, yoga, and kick boxing with trainers on shift.</p>
               <a
                 className="ft-addr"
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Power Zone Gym, ${s.address}`)}`}
@@ -149,7 +149,7 @@ export default function Layout() {
               <div>
                 <h4>Programs</h4>
                 <ul className="ft-links">
-                  <li><Link to="/training">High Rocks</Link></li>
+                  <li><Link to="/training">HYROX</Link></li>
                   <li><Link to="/training">Strength training</Link></li>
                   <li><Link to="/training">Cardio & HIIT</Link></li>
                   <li><Link to="/training">Zumba classes</Link></li>

@@ -9,18 +9,18 @@ import Modal from './Modal.jsx'
 
 export const TRAINING = [
   {
-    id: 'high-rocks',
-    img: '/img/training/high-rocks.jpg',
-    title: 'High Rocks',
+    id: 'hyrox',
+    img: '/img/training/hyrox.jpg',
+    title: 'HYROX',
     cat: 'Strength',
-    badge: 'New · High Rocks',
+    badge: 'New · HYROX',
     featured: true,
     level: 'All levels',
     intensity: 5,
     kcal: '550–800 kcal/hr',
-    line: 'Functional race-style endurance, battle ropes & explosive conditioning.',
-    detail: 'Build race-ready stamina, iron grip, core stability, and explosive strength with High Rocks style intervals — combining functional rigs, sled/carry conditioning, and heavy rope circuits under trainer supervision.',
-    highlights: ['Functional strength & endurance', 'High Rocks style HIIT circuits', 'High-calorie metabolic burn', 'Trainer-guided safe progressions'],
+    line: 'Sled push, SkiErg, wall balls & race-ready functional conditioning.',
+    detail: 'Train like a hybrid athlete in our HYROX zone — combining sled push/pull, SkiErg, rowing, wall balls, kettlebell carries, and high-output endurance intervals under trainer supervision.',
+    highlights: ['Sled push, SkiErg & wall balls', 'Hybrid strength & endurance', 'High-calorie metabolic burn', 'Trainer-guided safe progressions'],
   },
   {
     id: 'strength',
@@ -401,8 +401,8 @@ const FAQS = [
     cta: ['Book a free trial', '/contact#enquiry'],
   },
   {
-    q: 'Is High Rocks training included?',
-    a: 'Yes — our High Rocks zone (functional endurance, race-style circuits & heavy rope intervals) is available with trainer-guided progressions to build stamina, grip, and core strength.',
+    q: 'Is HYROX training included?',
+    a: 'Yes — our HYROX zone (sled push, SkiErg, rowing, wall balls & endurance intervals) is available with trainer-guided progressions to build stamina and strength.',
     cat: 'Training',
     cta: ['Explore training programs', '/training'],
   },
@@ -482,7 +482,7 @@ export function FaqSection() {
         <div className="faq-aside">
           <span className="section-kicker dark">Good to know</span>
           <h2 id="faq-heading">Frequently asked questions</h2>
-          <p className="faq-intro">Quick answers about trials, High Rocks, timings, women’s coaching, and facilities at our Orlem gym.</p>
+          <p className="faq-intro">Quick answers about trials, HYROX, timings, women’s coaching, and facilities at our Orlem gym.</p>
 
           <label className="faq-search">
             <span className="sr-only">Search frequently asked questions</span>

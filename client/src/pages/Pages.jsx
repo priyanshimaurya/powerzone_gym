@@ -50,7 +50,7 @@ export const Contact = () => <Visit heading="h1" />
 
 const PERKS = [
   ['Full gym floor', 'Weights, racks, cables & cardio'],
-  ['High Rocks zone', 'Functional circuits & endurance'],
+  ['HYROX zone', 'Sled push, SkiErg & endurance'],
   ['Floor trainers', 'Form checks on every shift'],
   ['Steam & shower', 'Recover after hard sessions'],
   ['Secure lockers', 'Keep gear safe while training'],
@@ -109,7 +109,7 @@ export function Membership() {
               const savePct = p && oneMo && save > 0 ? Math.round((save / (oneMo.price * activeMonths)) * 100) : 0
               const isGold = idx === 0
               const features = isGold
-                ? ['Full gym floor & cardio zone', 'High Rocks, CrossFit & functional rig', 'Zumba, yoga & group classes', 'Steam, shower, lockers & free parking', 'Floor trainer guidance every shift']
+                ? ['Full gym floor & cardio zone', 'HYROX, CrossFit & functional rig', 'Zumba, yoga & group classes', 'Steam, shower, lockers & free parking', 'Floor trainer guidance every shift']
                 : ['Full gym floor & cardio zone', 'Strength & weight training access', 'Floor trainer form guidance', 'Lockers & free parking included', 'Flexible timing (6 AM – 11 PM)']
 
               return (

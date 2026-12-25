@@ -4,7 +4,7 @@ import { api, PREVIEW, todayIST } from '../lib.js'
 import { useSite } from '../site.jsx'
 import { waLink } from './Layout.jsx'
 
-const CHOICES = ['Gym membership', 'High Rocks training', 'Personal training', 'Zumba, yoga or kick boxing', 'Supplements', 'Something else']
+const CHOICES = ['Gym membership', 'HYROX training', 'Personal training', 'Zumba, yoga or kick boxing', 'Supplements', 'Something else']
 
 export default function Enquiry() {
   const { settings: s } = useSite()
