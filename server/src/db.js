@@ -36,7 +36,12 @@ const safeId = (name) => {
 export async function connectDB(overrides = {}) {
   if (pool && !Object.keys(overrides).length) return pool
   const cfg = dbConfig(overrides)
-  const sslOpts = cfg.ssl ? { rejectUnauthorized: true } : undefined
+  let sslOpts
+  if (cfg.ssl) {
+    const rawCa = process.env.DB_SSL_CA ? process.env.DB_SSL_CA.replace(/\\n/g, '\n').trim() : ''
+    const rejectUnauthorized = process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false'
+    sslOpts = rawCa ? { ca: rawCa, rejectUnauthorized: true } : { rejectUnauthorized }
+  }
 
   const makePool = () => mysql.createPool({
     host: cfg.host,
