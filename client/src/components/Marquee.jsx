@@ -1,15 +1,18 @@
 const ITEMS = [
+  'Open 24/7',
+  'Free Parking',
   'Newly Renovated',
   '3,000 Sq. Ft. Fitness Center',
-  'Open 24/7',
   'HYROX',
   'Strength Training',
+  'Steam & Shower',
+  'Secure Lockers',
+  'CCTV Security',
   'Zumba Classes',
   'CrossFit Circuits',
   'Kick Boxing',
   'Yoga & Mobility',
   'Personal Training',
-  'Steam & Shower',
   'Orlem, Malad West',
 ]
 

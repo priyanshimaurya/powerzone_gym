@@ -22,7 +22,7 @@ export function openStatus(s) {
   const now = Number(p.hour) * 60 + Number(p.minute)
   const hours = (sunday) => (sunday ? [s.sundayOpen, s.sundayClose] : [s.weekdayOpen, s.weekdayClose])
   const [o, c] = hours(p.weekday === 'Sun')
-  if (now < mins(o)) return `Closed now. Opens at ${clock(o)}`
-  if (now < mins(c)) return `Open now until ${clock(c)}`
-  return `Closed now. Opens tomorrow at ${clock(hours(p.weekday === 'Sat')[0])}`
+  if (now < mins(o)) return `Open 24/7 · Front desk at ${clock(o)}`
+  if (now < mins(c)) return `Open 24/7 · Front desk until ${clock(c)}`
+  return `Open 24/7 · Front desk opens ${clock(hours(p.weekday === 'Sat')[0])}`
 }

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import Barbell from '../components/Barbell.jsx'
 import BmiCalculator from '../components/BmiCalculator.jsx'
 import Marquee from '../components/Marquee.jsx'
@@ -52,11 +51,29 @@ export default function Home() {
             <span className="hero-accent">Only results.</span>
           </h1>
           <p className="hero-in d3">Power Zone Gym is Orlem’s newly renovated <strong>3,000 sq. ft. fitness center</strong> — open <strong>24/7</strong> with strength training, <strong>HYROX</strong>, cardio, Zumba, yoga, and kick boxing.</p>
-          <p className="acts hero-in d4">
-            <Link className="btn dark btn-sheen" to="/contact#enquiry">Book a free trial →</Link>
-            <Link className="ghost-link" to="/membership">Explore membership prices</Link>
-          </p>
-          <p className="now hero-in d5"><span className="pulse" aria-hidden="true" />Open 24/7 · Train anytime in Orlem</p>
+          <div className="hero-spot-row hero-in d4" aria-label="Primary highlights">
+            <div className="hero-spot-badge hero-spot-247">
+              <span className="hs-live" aria-hidden="true" />
+              <div>
+                <strong>OPEN 24/7</strong>
+                <small>Train anytime · 365 days</small>
+              </div>
+            </div>
+            <div className="hero-spot-badge hero-spot-park">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+              <div>
+                <strong>FREE PARKING</strong>
+                <small>2- &amp; 4-Wheeler</small>
+              </div>
+            </div>
+          </div>
+
+          <ul className="hero-perks hero-in d5" aria-label="Included facilities">
+            <li>Steam &amp; Shower</li>
+            <li>Secure Lockers</li>
+            <li>CCTV Safe</li>
+            <li>3,000 Sq. Ft.</li>
+          </ul>
         </div>
       </section>
 

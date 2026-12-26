@@ -324,6 +324,8 @@ export async function initSchema(db = getPool()) {
     `CREATE TABLE IF NOT EXISTS chat_logs (
       id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
       session_id VARCHAR(64) NOT NULL DEFAULT '',
+      visitor_name VARCHAR(120) NOT NULL DEFAULT '',
+      visitor_mobile VARCHAR(40) NOT NULL DEFAULT '',
       message VARCHAR(500) NOT NULL,
       reply VARCHAR(1500) NOT NULL DEFAULT '',
       topic VARCHAR(60) NOT NULL DEFAULT '',
@@ -335,4 +337,14 @@ export async function initSchema(db = getPool()) {
   ]
 
   for (const sql of statements) await db.query(sql)
+
+  // Safely upgrade existing chat_logs tables with visitor_name / visitor_mobile columns
+  const [nameCol] = await db.query("SHOW COLUMNS FROM chat_logs LIKE 'visitor_name'")
+  if (!nameCol.length) {
+    await db.query("ALTER TABLE chat_logs ADD COLUMN visitor_name VARCHAR(120) NOT NULL DEFAULT '' AFTER session_id")
+  }
+  const [mobCol] = await db.query("SHOW COLUMNS FROM chat_logs LIKE 'visitor_mobile'")
+  if (!mobCol.length) {
+    await db.query("ALTER TABLE chat_logs ADD COLUMN visitor_mobile VARCHAR(40) NOT NULL DEFAULT '' AFTER visitor_name")
+  }
 }

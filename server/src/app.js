@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser'
 import compression from 'compression'
 import helmet from 'helmet'
 import { config, ROOT } from './config.js'
+import { ownerRoutes } from './routes/owner.js'
 import { publicRoutes } from './routes/public.js'
 
 const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared/pages.json')))
@@ -24,11 +25,12 @@ export function createApp() {
   api.use(express.json({ limit: '100kb' }))
   api.use((req, res, next) => { req.body ??= {}; next() })
   api.use(publicRoutes)
+  api.use('/owner', ownerRoutes)
   api.use((req, res) => res.status(404).json({ error: 'Not found' }))
   app.use('/api', api)
 
   app.use('/uploads/site', express.static(path.join(config.uploads, 'site'), { maxAge: '30d', index: false }))
-  app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /api\nSitemap: ${config.siteUrl}/sitemap.xml\n`))
+  app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /api\nDisallow: /admin\nSitemap: ${config.siteUrl}/sitemap.xml\n`))
   app.get('/sitemap.xml', (req, res) => res.type('xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).map((p) => `<url><loc>${config.siteUrl}${p}</loc></url>`).join('')}</urlset>`))
 
   const dist = path.join(ROOT, 'client/dist')
@@ -40,6 +42,9 @@ export function createApp() {
       if (req.method !== 'GET' && req.method !== 'HEAD') return next()
       const url = req.path.toLowerCase().replace(/\/+$/, '') || '/'
       if (moved[url]) return res.redirect(301, moved[url])
+      if (url === '/admin') {
+        return res.status(200).set('Cache-Control', 'no-store').type('html').send(template.replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, () => '<title>Owner Inbox | Power Zone Gym</title><meta name="robots" content="noindex,nofollow">'))
+      }
       const page = pages[url]
       const meta = page || { title: 'Page not found | Power Zone Gym', description: '' }
       res.status(page ? 200 : 404).set('Cache-Control', 'no-cache').type('html').send(template.replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, () => [

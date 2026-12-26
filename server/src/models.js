@@ -231,6 +231,8 @@ export const mapHistory = (r) => ({
 export const mapChatLog = (r) => ({
   id: r.id,
   sessionId: r.session_id,
+  visitorName: r.visitor_name || '',
+  visitorMobile: r.visitor_mobile || '',
   message: r.message,
   reply: r.reply,
   topic: r.topic,

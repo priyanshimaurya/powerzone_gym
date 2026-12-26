@@ -10,6 +10,7 @@ import ScrollProgress from './ScrollProgress.jsx'
 const NAV = [
   ['/training', 'Training'],
   ['/trainers', 'Trainers'],
+  ['/gallery', 'Gallery'],
   ['/about', 'About'],
   ['/membership', 'Membership'],
   ['/personal-training', 'PT'],

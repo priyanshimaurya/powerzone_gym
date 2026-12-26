@@ -418,6 +418,15 @@ function replyFor(raw, site) {
   return { topic: top.intent.id, ...top.intent.reply }
 }
 
+const VISITOR_KEY = 'pz_chat_visitor'
+function loadVisitor() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(VISITOR_KEY) || 'null')
+    if (raw && raw.name && raw.mobile) return raw
+  } catch {}
+  return null
+}
+
 export default function ChatBot() {
   const site = useSite()
   const { pathname } = useLocation()
@@ -425,24 +434,33 @@ export default function ChatBot() {
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
-  const [messages, setMessages] = useState(() => [
-    {
-      id: 1,
-      from: 'bot',
-      text: 'Hi! I’m the Power Zone Gym assistant. Ask me anything — membership fees, exact address & landmarks, HYROX, 24/7 timings, trainers, diet, parking, discounts, or supplements!',
-      links: [{ label: 'Book a free trial', to: '/contact#enquiry' }],
-    },
-  ])
+  const [visitor, setVisitor] = useState(() => loadVisitor())
+  const [showContactForm, setShowContactForm] = useState(() => !loadVisitor())
+  const [contactName, setContactName] = useState('')
+  const [contactMobile, setContactMobile] = useState('')
+  const [contactError, setContactError] = useState('')
+  const [savingContact, setSavingContact] = useState(false)
+  const [messages, setMessages] = useState(() => {
+    const saved = loadVisitor()
+    return [
+      {
+        id: 1,
+        from: 'bot',
+        text: `${saved ? `Hi ${saved.name}!` : 'Hi!'} I’m the Power Zone Gym assistant. Ask me anything — membership fees, exact address & landmarks, HYROX, 24/7 timings, trainers, diet, parking, discounts, or supplements!`,
+        links: [{ label: 'Book a free trial', to: '/contact#enquiry' }],
+      },
+    ]
+  })
   const endRef = useRef(null)
   const inputRef = useRef(null)
   const timerRef = useRef(null)
 
   useEffect(() => {
-    if (open) {
+    if (open && !showContactForm) {
       requestAnimationFrame(() => endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }))
       inputRef.current?.focus()
     }
-  }, [open, messages, typing])
+  }, [open, messages, typing, showContactForm])
 
   useEffect(() => {
     if (!open) return
@@ -452,6 +470,51 @@ export default function ChatBot() {
   }, [open])
 
   useEffect(() => () => clearTimeout(timerRef.current), [])
+
+  async function saveVisitor(e) {
+    e.preventDefault()
+    const name = contactName.trim()
+    const mobile = contactMobile.replace(/\D/g, '').replace(/^(?:91|0)(?=\d{10}$)/, '')
+    if (!name) { setContactError('Please enter your name'); return }
+    if (!/^[6-9]\d{9}$/.test(mobile)) { setContactError('Enter a valid 10-digit mobile number'); return }
+    setSavingContact(true)
+    setContactError('')
+    try {
+      const res = await fetch('/api/chat-logs/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sessionId: getSessionId(),
+          name,
+          mobile,
+          page: pathname,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'Could not save details')
+      const saved = { name, mobile }
+      setVisitor(saved)
+      try { localStorage.setItem(VISITOR_KEY, JSON.stringify(saved)) } catch {}
+      setShowContactForm(false)
+      setMessages((prev) => {
+        if (prev.length === 1 && prev[0].id === 1) {
+          return [{
+            ...prev[0],
+            text: `Hi ${name}! I’m the Power Zone Gym assistant. Ask me anything — membership fees, exact address & landmarks, HYROX, 24/7 timings, trainers, diet, parking, discounts, or supplements!`,
+          }]
+        }
+        return [...prev, {
+          id: Date.now(),
+          from: 'bot',
+          text: `Thanks ${name}! We’ve noted your number (${mobile}) so our team can help you anytime. What would you like to know?`,
+        }]
+      })
+    } catch (err) {
+      setContactError(err.message)
+    } finally {
+      setSavingContact(false)
+    }
+  }
 
   function send(text) {
     const clean = text.trim()
@@ -464,12 +527,14 @@ export default function ChatBot() {
       const reply = replyFor(clean, site)
       setMessages((prev) => [...prev, { id: Date.now() + 1, from: 'bot', ...reply }])
       setTyping(false)
-      // Automatically logs to MySQL AND silently pushes to owner WhatsApp (if configured in server/.env).
+      // Automatically logs to MySQL AND silently pushes to owner alerts (if configured in server/.env).
       fetch('/api/chat-logs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sessionId: getSessionId(),
+          visitorName: visitor?.name || '',
+          visitorMobile: visitor?.mobile || '',
           message: clean.slice(0, 500),
           reply: (reply.text || '').slice(0, 1500),
           topic: reply.topic || 'general',
@@ -486,7 +551,7 @@ export default function ChatBot() {
       {
         id: Date.now(),
         from: 'bot',
-        text: 'Chat cleared! Ask me anything about Power Zone Gym.',
+        text: `Chat cleared!${visitor ? ` Hi ${visitor.name}, ask` : ' Ask'} me anything about Power Zone Gym.`,
         links: [{ label: 'Book a free trial', to: '/contact#enquiry' }],
       },
     ])
@@ -514,59 +579,113 @@ export default function ChatBot() {
             </div>
           </header>
 
-          <div className="pz-chat-body" role="log" aria-live="polite">
-            {messages.map((m) => (
-              <div key={m.id} className={`pz-msg pz-msg-${m.from}`}>
-                <p>{m.text}</p>
-                {m.links?.length > 0 && (
-                  <div className="pz-msg-links">
-                    {m.links.map((l) => l.to ? (
-                      <Link key={l.label} to={l.to} state={l.state} onClick={() => setOpen(false)}>
-                        {l.label}
-                      </Link>
-                    ) : (
-                      <a key={l.label} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-                        {l.label}
-                      </a>
-                    ))}
+          {showContactForm ? (
+            <form className="pz-chat-lead" onSubmit={saveVisitor}>
+              <h3>Before we start 👋</h3>
+              <p>Share your name and WhatsApp number so our trainer can follow up with fees, offers, or a free trial slot.</p>
+              <label>
+                Your name
+                <input
+                  type="text"
+                  placeholder="e.g. Rohan Patil"
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
+                  maxLength="120"
+                  autoComplete="name"
+                  required
+                />
+              </label>
+              <label>
+                Mobile / WhatsApp number
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  placeholder="10-digit mobile number"
+                  value={contactMobile}
+                  onChange={(e) => setContactMobile(e.target.value)}
+                  autoComplete="tel"
+                  required
+                />
+              </label>
+              {contactError && <p className="pz-chat-lead-err" role="alert">{contactError}</p>}
+              <button type="submit" className="pz-chat-lead-btn" disabled={savingContact}>
+                {savingContact ? 'Starting chat…' : 'Start Chat →'}
+              </button>
+              <button
+                type="button"
+                className="pz-chat-skip"
+                onClick={() => setShowContactForm(false)}
+              >
+                Skip for now
+              </button>
+            </form>
+          ) : (
+            <>
+              {!visitor && (
+                <button
+                  type="button"
+                  className="pz-chat-nudge"
+                  onClick={() => setShowContactForm(true)}
+                >
+                  Want a callback or free trial? <strong>Share your number →</strong>
+                </button>
+              )}
+
+              <div className="pz-chat-body" role="log" aria-live="polite">
+                {messages.map((m) => (
+                  <div key={m.id} className={`pz-msg pz-msg-${m.from}`}>
+                    <p>{m.text}</p>
+                    {m.links?.length > 0 && (
+                      <div className="pz-msg-links">
+                        {m.links.map((l) => l.to ? (
+                          <Link key={l.label} to={l.to} state={l.state} onClick={() => setOpen(false)}>
+                            {l.label}
+                          </Link>
+                        ) : (
+                          <a key={l.label} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                            {l.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+                {typing && (
+                  <div className="pz-msg pz-msg-bot pz-typing" aria-label="Assistant is typing">
+                    <i /><i /><i />
                   </div>
                 )}
+                <div ref={endRef} />
               </div>
-            ))}
-            {typing && (
-              <div className="pz-msg pz-msg-bot pz-typing" aria-label="Assistant is typing">
-                <i /><i /><i />
+
+              <div className="pz-chat-quick" aria-label="Quick questions">
+                {QUICK.map((q) => (
+                  <button key={q} type="button" onClick={() => send(q)}>{q}</button>
+                ))}
               </div>
-            )}
-            <div ref={endRef} />
-          </div>
 
-          <div className="pz-chat-quick" aria-label="Quick questions">
-            {QUICK.map((q) => (
-              <button key={q} type="button" onClick={() => send(q)}>{q}</button>
-            ))}
-          </div>
-
-          <form
-            className="pz-chat-form"
-            onSubmit={(e) => {
-              e.preventDefault()
-              send(input)
-            }}
-          >
-            <input
-              ref={inputRef}
-              type="text"
-              placeholder="Ask anything — fees, HYROX, address…"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              maxLength="300"
-              aria-label="Type your message"
-            />
-            <button type="submit" aria-label="Send message" disabled={!input.trim()}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-            </button>
-          </form>
+              <form
+                className="pz-chat-form"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  send(input)
+                }}
+              >
+                <input
+                  ref={inputRef}
+                  type="text"
+                  placeholder="Ask anything — fees, HYROX, address…"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  maxLength="300"
+                  aria-label="Type your message"
+                />
+                <button type="submit" aria-label="Send message" disabled={!input.trim()}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+              </form>
+            </>
+          )}
         </section>
       )}
 

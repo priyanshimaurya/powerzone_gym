@@ -84,20 +84,98 @@ export const TRAINING = [
   },
 ]
 
-const MORE = [
-  { name: 'Weight training', desc: 'Guided hypertrophy & toning routines' },
-  { name: 'Kick boxing', desc: 'Pad work, footwork & conditioning' },
-  { name: 'Fat loss & weight gain', desc: 'Goal-focused body recomposition' },
-  { name: 'Personal training', desc: '1-to-1 coaching & custom diet plans' },
-  { name: 'Nutrition consulting', desc: 'Practical Indian meal planning' },
-]
-const FACILITIES = [
-  ['Steam & shower', 'Recover right after training'],
-  ['Lockers', 'Store bags & gear safely'],
-  ['Free parking', 'Two- & four-wheeler parking'],
-  ['CCTV security', 'Safe, supervised gym floor'],
-]
 const CATS = ['All', 'Strength', 'Cardio', 'Classes', 'Recovery']
+
+const HIGHLIGHTS_HERO = [
+  {
+    key: '247',
+    mark: '24/7',
+    eyebrow: 'Always open · 365 days',
+    title: 'Open 24/7',
+    desc: 'Early morning, afternoon, or midnight — train whenever it fits your day.',
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+  },
+  {
+    key: 'parking',
+    mark: 'FREE P',
+    eyebrow: 'Two- & four-wheeler',
+    title: 'Free Parking',
+    desc: 'Dedicated, hassle-free parking right outside the gym in Orlem.',
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>,
+  },
+]
+
+const HIGHLIGHTS_MORE = [
+  {
+    key: 'space',
+    title: '3,000 Sq. Ft.',
+    sub: 'Newly renovated floor',
+    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>,
+  },
+  {
+    key: 'steam',
+    title: 'Steam & Shower',
+    sub: 'Post-workout recovery',
+    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>,
+  },
+  {
+    key: 'lockers',
+    title: 'Secure Lockers',
+    sub: 'Safe bag & gear storage',
+    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>,
+  },
+  {
+    key: 'cctv',
+    title: 'CCTV & Safe Floor',
+    sub: 'Women-friendly 24/7',
+    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>,
+  },
+]
+
+export function GymHighlights() {
+  return (
+    <section className="hl-band reveal" aria-labelledby="hl-heading">
+      <div className="wrap">
+        <div className="hl-head">
+          <div>
+            <span className="section-kicker dark">Built for comfort</span>
+            <h2 id="hl-heading">Always open. Easy parking. Zero hassle.</h2>
+          </div>
+          <p className="hl-sub">Every membership includes full <strong>24/7 floor access</strong>, <strong>free parking</strong>, recovery, and safety — inside our newly renovated Orlem gym.</p>
+        </div>
+
+        <div className="hl-hero-row">
+          {HIGHLIGHTS_HERO.map((item) => (
+            <article key={item.key} className="hl-spot">
+              <span className="hl-watermark" aria-hidden="true">{item.mark}</span>
+              <span className="hl-spot-icon">{item.icon}</span>
+              <div className="hl-spot-body">
+                <small>
+                  {item.key === '247' && <i className="hl-live-dot" aria-hidden="true" />}
+                  {item.eyebrow}
+                </small>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="hl-mini-grid">
+          {HIGHLIGHTS_MORE.map((item) => (
+            <div key={item.key} className="hl-mini">
+              <span className="hl-mini-icon">{item.icon}</span>
+              <div>
+                <strong>{item.title}</strong>
+                <span>{item.sub}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export function AboutBand() {
   const PILLARS = [
@@ -192,32 +270,6 @@ export function TrainingGrid({ children }) {
               </div>
             </button>
           </article>
-        ))}
-
-        {cat === 'All' && (
-          <div className="more">
-            <span className="section-kicker dark">Plus at Power Zone</span>
-            <h3>Also included</h3>
-            <ul>
-              {MORE.map((m) => (
-                <li key={m.name}>
-                  <strong>{m.name}</strong>
-                  <span>{m.desc}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-
-      <div className="fac-grid">
-        {FACILITIES.map(([title, sub]) => (
-          <div key={title} className="fac-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-            <div><strong>{title}</strong><span>{sub}</span></div>
-          </div>
         ))}
       </div>
 
@@ -414,7 +466,7 @@ const FAQS = [
   },
   {
     q: 'What are the gym timings?',
-    a: 'We are open Monday to Saturday from 6:00 AM to 11:00 PM, and on Sunday from 8:00 AM to 2:00 PM — giving you 17 hours of flexible training on weekdays.',
+    a: 'Power Zone Gym is open 24/7 (365 days a year), so you can train anytime day or night. Our staffed front desk & trainer enquiry hours are Monday to Saturday from 6:00 AM to 11:00 PM, and Sunday from 8:00 AM to 2:00 PM.',
     cat: 'Facilities',
   },
   {
@@ -580,6 +632,13 @@ export function Visit({ heading: H = 'h2' }) {
           <H>Come and see the gym</H>
           <p className="visit-lead">Drop in for a tour, meet our trainers, or book your free trial visit right now.</p>
           <p className="visit-status"><span className="pulse" aria-hidden="true" />{openStatus(s)}</p>
+          <ul className="visit-chips" aria-label="Gym highlights">
+            <li className="vc-hot">Open 24/7</li>
+            <li className="vc-hot">Free Parking</li>
+            <li>Steam &amp; Shower</li>
+            <li>Lockers</li>
+            <li>CCTV Security</li>
+          </ul>
 
           <div className="visit-cards">
             <a className="v-card" href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noreferrer">
@@ -632,8 +691,8 @@ export function Visit({ heading: H = 'h2' }) {
                 </span>
                 <div>
                   <small>Hours</small>
-                  <strong>Mon–Sat: {clock(s.weekdayOpen)}–{clock(s.weekdayClose)}</strong>
-                  <span className="v-sub">Sun: {clock(s.sundayOpen)}–{clock(s.sundayClose)}</span>
+                  <strong>Open 24/7 · All year</strong>
+                  <span className="v-sub">Desk: Mon–Sat {clock(s.weekdayOpen)}–{clock(s.weekdayClose)} · Sun {clock(s.sundayOpen)}–{clock(s.sundayClose)}</span>
                 </div>
               </div>
             </div>

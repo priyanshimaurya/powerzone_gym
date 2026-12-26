@@ -4,7 +4,7 @@ import Barbell from '../components/Barbell.jsx'
 import BmiCalculator from '../components/BmiCalculator.jsx'
 import { waLink } from '../components/Layout.jsx'
 import Modal from '../components/Modal.jsx'
-import { FaqSection, PtTable, Reviews, TrainerRow, TrainingGrid, Visit } from '../components/Sections.jsx'
+import { FaqSection, GymHighlights, PtTable, Reviews, TrainerRow, TrainingGrid, Visit } from '../components/Sections.jsx'
 import { asset, rupees } from '../lib.js'
 import { useSite } from '../site.jsx'
 
@@ -48,15 +48,6 @@ export const PersonalTraining = () => (
 
 export const Contact = () => <Visit heading="h1" />
 
-const PERKS = [
-  ['Full gym floor', 'Weights, racks, cables & cardio'],
-  ['HYROX zone', 'Sled push, SkiErg & endurance'],
-  ['Floor trainers', 'Form checks on every shift'],
-  ['Steam & shower', 'Recover after hard sessions'],
-  ['Secure lockers', 'Keep gear safe while training'],
-  ['Free parking', 'Two- & four-wheeler parking'],
-]
-
 export function Membership() {
   const gym = useSite().plans.filter((p) => p.kind === 'gym')
   const tiers = [...new Set(gym.map((p) => p.tier))]
@@ -64,21 +55,67 @@ export function Membership() {
   const [dur, setDur] = useState(12)
   const activeMonths = months.includes(dur) ? dur : (months.at(-1) || 12)
   const span = (m) => (m === 1 ? '1 month' : `${m} months`)
+  const gold12 = gym.find((x) => x.tier === 'Gold' && x.months === 12)
+  const silver12 = gym.find((x) => x.tier === 'Silver' && x.months === 12)
 
   return (
     <>
       <section className="mem-hero">
-        <div className="mem-hero-glow" aria-hidden="true" />
-        <div className="wrap mem-hero-inner">
-          <span className="section-kicker light">Transparent pricing</span>
-          <h1>Simple plans.<br />Serious results.</h1>
-          <p>Pick a tier and duration that fits your goal. Bring a friend and ask at the front desk about joining discounts.</p>
-          <div className="mem-trust">
-            <span>✓ No hidden charges</span>
-            <span>✓ Free trial visit</span>
-            <span>✓ UPI, Cash, Card & Bank</span>
-            <span>✓ Buddy discounts</span>
+        <div className="mem-hero-grid-bg" aria-hidden="true" />
+        <div className="wrap mem-hero-split">
+          <div className="mem-hero-copy">
+            <span className="section-kicker dark">Transparent pricing</span>
+            <h1>
+              Simple plans.<br />
+              <span className="mem-hl">Serious results.</span>
+            </h1>
+            <p>Pick a tier and duration that fits your goal. Bring a friend and ask at the front desk about joining discounts.</p>
+            <ul className="mem-trust-list">
+              <li><i aria-hidden="true">✓</i><span>No hidden charges</span></li>
+              <li><i aria-hidden="true">✓</i><span>Free trial visit</span></li>
+              <li><i aria-hidden="true">✓</i><span>UPI, Cash, Card &amp; Bank</span></li>
+              <li><i aria-hidden="true">✓</i><span>Buddy discounts</span></li>
+            </ul>
           </div>
+
+          <aside className="mem-snap" aria-label="Starting membership rates">
+            <div className="mem-snap-head">
+              <span>Quick rate snapshot</span>
+              <span className="mem-snap-live"><i aria-hidden="true" />Open 24/7</span>
+            </div>
+            <div className="mem-snap-rows">
+              {gold12 && (
+                <div className="mem-snap-row is-gold">
+                  <div>
+                    <strong>Gold Annual</strong>
+                    <small>Best value · {rupees(Math.round(gold12.price / 12))}/mo</small>
+                  </div>
+                  <span className="mem-snap-price">{rupees(gold12.price)}</span>
+                </div>
+              )}
+              {silver12 && (
+                <div className="mem-snap-row">
+                  <div>
+                    <strong>Silver Annual</strong>
+                    <small>Essential · {rupees(Math.round(silver12.price / 12))}/mo</small>
+                  </div>
+                  <span className="mem-snap-price">{rupees(silver12.price)}</span>
+                </div>
+              )}
+              <div className="mem-snap-row">
+                <div>
+                  <strong>1 Day Pass</strong>
+                  <small>Drop-in workout access</small>
+                </div>
+                <span className="mem-snap-price">₹500</span>
+              </div>
+            </div>
+            <div className="mem-snap-foot">
+              <span>Free Parking</span>
+              <span>Steam &amp; Shower</span>
+              <span>Lockers &amp; CCTV</span>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -110,7 +147,7 @@ export function Membership() {
               const isGold = idx === 0
               const features = isGold
                 ? ['Full gym floor & cardio zone', 'HYROX, CrossFit & functional rig', 'Zumba, yoga & group classes', 'Steam, shower, lockers & free parking', 'Floor trainer guidance every shift']
-                : ['Full gym floor & cardio zone', 'Strength & weight training access', 'Floor trainer form guidance', 'Lockers & free parking included', 'Flexible timing (6 AM – 11 PM)']
+                : ['Full gym floor & cardio zone', 'Strength & weight training access', 'Floor trainer form guidance', 'Lockers & free parking included', 'Open 24/7 flexible access']
 
               return (
                 <article key={tier} className={`mem-tier-card ${isGold ? 'is-gold' : ''}`}>
@@ -152,107 +189,6 @@ export function Membership() {
               )
             })}
           </div>
-        </div>
-      </section>
-
-      <section className="wrap quick-passes-wrap reveal" aria-label="Single-day and OPT passes">
-        <div className="quick-passes">
-          <article className="qp-card">
-            <div>
-              <span className="qp-label">Quick Option</span>
-              <h3>OPT</h3>
-              <p>Ask at the front desk for full details and schedule availability.</p>
-            </div>
-            <div className="qp-right">
-              <strong>₹3,000</strong>
-              <Link className="btn dark btn-sheen" to="/contact#enquiry" state={{ interest: 'OPT (₹3,000)' }}>Enquire →</Link>
-            </div>
-          </article>
-
-          <article className="qp-card qp-card-accent">
-            <div>
-              <span className="qp-label">Drop-in Access</span>
-              <h3>1 Day Pass</h3>
-              <p>Train for a single day on our newly renovated 3,000 sq. ft. floor.</p>
-            </div>
-            <div className="qp-right">
-              <strong>₹500</strong>
-              <Link className="btn btn-sheen" to="/contact#enquiry" state={{ interest: '1 Day Pass (₹500)' }}>Book Day Pass →</Link>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section className="wrap prices-v2 reveal">
-        <div className="prices-v2-head">
-          <div>
-            <span className="section-kicker dark">Full rate card</span>
-            <h2>Compare all durations</h2>
-          </div>
-          <p>Longer plans unlock the lowest monthly rate. Click any plan to lock it in.</p>
-        </div>
-
-        <div className="rate-card" role="region" aria-label="Membership prices" tabIndex="0">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Duration</th>
-                {tiers.map((t) => <th scope="col" key={t}>{t}</th>)}
-                <th scope="col" className="rate-act-h">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {months.map((m) => {
-                const best = m === 12
-                return (
-                  <tr key={m} className={best ? 'is-best' : ''}>
-                    <th scope="row">
-                      <span className="rate-dur">{span(m)}</span>
-                      {best && <span className="rate-best-pill">Best value</span>}
-                    </th>
-                    {tiers.map((t) => {
-                      const p = gym.find((x) => x.tier === t && x.months === m)
-                      const oneMo = gym.find((x) => x.tier === t && x.months === 1)
-                      const savePct = p && oneMo && m > 1 ? Math.round(((oneMo.price * m - p.price) / (oneMo.price * m)) * 100) : 0
-                      return (
-                        <td key={t}>
-                          {p ? (
-                            <div className="rate-cell">
-                              <strong>{rupees(p.price)}</strong>
-                              {m > 1 && <small>{rupees(Math.round(p.price / m))}/mo{savePct > 0 ? ` · ${savePct}% off` : ''}</small>}
-                            </div>
-                          ) : 'Ask us'}
-                        </td>
-                      )
-                    })}
-                    <td className="rate-act">
-                      <Link to="/contact#enquiry" state={{ interest: `${tiers[0]} membership, ${span(m)}` }}>
-                        Select →
-                      </Link>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mem-perks">
-          {PERKS.map(([title, sub]) => (
-            <div key={title} className="mem-perk">
-              <span className="perk-check" aria-hidden="true">✓</span>
-              <div><strong>{title}</strong><small>{sub}</small></div>
-            </div>
-          ))}
-        </div>
-
-        <div className="pt-upsell">
-          <div>
-            <span className="section-kicker light">Level up</span>
-            <h3>Want one-to-one personal training?</h3>
-            <p>Get a dedicated coach, custom Indian diet plan, and fixed monthly sessions starting at ₹7,000.</p>
-          </div>
-          <Link className="btn btn-sheen" to="/personal-training">Explore PT packages →</Link>
         </div>
       </section>
 
@@ -358,7 +294,7 @@ export function Supplements() {
 
 export const About = () => (
   <>
-    <Head kicker="Our story" title="A neighbourhood gym in Orlem">Power Zone Gym has been helping Malad West get stronger for more than five years.</Head>
+    <Head kicker="Our story" title="A neighbourhood gym in Orlem">Power Zone Gym has been helping Malad West get stronger for more than five years — now newly renovated, 3,000 sq. ft., open 24/7 with free parking.</Head>
     <section className="about reveal">
       <img src={asset('/img/owner.webp')} alt="Raj, owner of Power Zone Gym" width="1291" height="864" />
       <div>
@@ -366,10 +302,11 @@ export const About = () => (
         <h2>Run by Raj</h2>
         <p>Raj owns Power Zone Gym. The idea is simple: solid equipment, trainers who know their work, and fair prices people in the neighbourhood can actually stick with.</p>
         <h2>What we care about</h2>
-        <p>Personal attention for every member, a clean and well-kept floor, and a gym where people know each other by name.</p>
+        <p>Personal attention for every member, a clean 24/7 floor with free parking, steam, lockers and CCTV security — and a gym where people know each other by name.</p>
         <Link className="btn" to="/contact#enquiry">Book a trial</Link>
       </div>
     </section>
+    <GymHighlights />
     <TrainerRow><h2>Your trainers</h2></TrainerRow>
     <FaqSection />
     <Visit />
