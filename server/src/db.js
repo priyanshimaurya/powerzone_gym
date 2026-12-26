@@ -33,15 +33,37 @@ const safeId = (name) => {
   return `\`${name}\``
 }
 
+function normalizePem(raw) {
+  if (!raw) return ''
+  let s = String(raw).replace(/\\n/g, '\n').replace(/\r\n/g, '\n').trim()
+  const match = s.match(/-----BEGIN CERTIFICATE-----([\s\S]*?)-----END CERTIFICATE-----/)
+  if (!match) return ''
+  const body = match[1].replace(/\s+/g, '')
+  const lines = body.match(/.{1,64}/g) || []
+  return `-----BEGIN CERTIFICATE-----\n${lines.join('\n')}\n-----END CERTIFICATE-----\n`
+}
+
+const isCertError = (err) => {
+  const msg = String(err?.message || '')
+  return (
+    err?.code === 'SELF_SIGNED_CERT_IN_CHAIN' ||
+    err?.code === 'DEPTH_ZERO_SELF_SIGNED_CERT' ||
+    err?.code === 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' ||
+    err?.code === 'HANDSHAKE_SSL_ERROR' ||
+    /self[- ]signed certificate|unable to verify/i.test(msg)
+  )
+}
+
 export async function connectDB(overrides = {}) {
   if (pool && !Object.keys(overrides).length) return pool
   const cfg = dbConfig(overrides)
+  const isAiven = /\.aivencloud\.com$/i.test(cfg.host || '')
+  const normalizedCa = normalizePem(process.env.DB_SSL_CA)
+
   let sslOpts
   if (cfg.ssl) {
-    const rawCa = process.env.DB_SSL_CA ? process.env.DB_SSL_CA.replace(/\\n/g, '\n').trim() : ''
-    const isAiven = /\.aivencloud\.com$/i.test(cfg.host || '')
-    if (rawCa) {
-      sslOpts = { ca: rawCa, rejectUnauthorized: true }
+    if (normalizedCa) {
+      sslOpts = { ca: normalizedCa, rejectUnauthorized: true }
     } else if (process.env.DB_SSL_REJECT_UNAUTHORIZED === 'false' || (isAiven && process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'true')) {
       sslOpts = { rejectUnauthorized: false }
     } else {
@@ -49,13 +71,13 @@ export async function connectDB(overrides = {}) {
     }
   }
 
-  const makePool = () => mysql.createPool({
+  const makePool = (ssl) => mysql.createPool({
     host: cfg.host,
     port: cfg.port,
     user: cfg.user,
     password: cfg.password,
     database: cfg.database,
-    ...(sslOpts && { ssl: sslOpts }),
+    ...(ssl && { ssl }),
     waitForConnections: true,
     connectionLimit: process.env.VERCEL ? 5 : 10,
     dateStrings: true,
@@ -65,10 +87,19 @@ export async function connectDB(overrides = {}) {
 
   // First try connecting directly (cloud MySQL often disallows CREATE DATABASE).
   // Fall back to CREATE DATABASE only when the database does not exist yet.
-  pool = makePool()
+  pool = makePool(sslOpts)
   try {
     await initSchema(pool)
   } catch (err) {
+    // If Aiven CA cert failed validation (e.g. truncated/mismatched DB_SSL_CA), retry with encrypted TLS
+    if (cfg.ssl && isAiven && isCertError(err) && sslOpts?.rejectUnauthorized !== false && process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'true') {
+      console.warn('[db] Aiven CA check failed, retrying with TLS rejectUnauthorized=false:', err.message)
+      await pool.end().catch(() => {})
+      sslOpts = { rejectUnauthorized: false }
+      pool = makePool(sslOpts)
+      await initSchema(pool)
+      return pool
+    }
     if (err.code !== 'ER_BAD_DB_ERROR') {
       await pool.end().catch(() => {})
       pool = null
@@ -84,7 +115,7 @@ export async function connectDB(overrides = {}) {
     })
     await admin.query(`CREATE DATABASE IF NOT EXISTS ${safeId(cfg.database)} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`)
     await admin.end()
-    pool = makePool()
+    pool = makePool(sslOpts)
     await initSchema(pool)
   }
 
