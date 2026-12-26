@@ -39,8 +39,14 @@ export async function connectDB(overrides = {}) {
   let sslOpts
   if (cfg.ssl) {
     const rawCa = process.env.DB_SSL_CA ? process.env.DB_SSL_CA.replace(/\\n/g, '\n').trim() : ''
-    const rejectUnauthorized = process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false'
-    sslOpts = rawCa ? { ca: rawCa, rejectUnauthorized: true } : { rejectUnauthorized }
+    const isAiven = /\.aivencloud\.com$/i.test(cfg.host || '')
+    if (rawCa) {
+      sslOpts = { ca: rawCa, rejectUnauthorized: true }
+    } else if (process.env.DB_SSL_REJECT_UNAUTHORIZED === 'false' || (isAiven && process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'true')) {
+      sslOpts = { rejectUnauthorized: false }
+    } else {
+      sslOpts = { rejectUnauthorized: true }
+    }
   }
 
   const makePool = () => mysql.createPool({
