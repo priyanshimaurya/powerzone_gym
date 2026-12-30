@@ -5130,3 +5130,219 @@ body:has(.top nav.open) .wa-float {
 }
 .pz-chat-nudge strong { color: var(--yellow) }
 .pz-chat-nudge:hover { background: rgb(245 184 0 / .18) }
+
+/* Group Fitness Classes (Yoga & Zumba) — matching PDF brochure */
+.gf-band {
+  background:
+    radial-gradient(circle at 82% 18%, rgb(245 184 0 / .14), transparent 42%),
+    #0b0b0d;
+  color: #fff;
+  padding: clamp(56px, 7vw, 96px) 0;
+  border-top: 1px solid rgb(255 255 255 / .08);
+}
+.gf-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.gf-head h2 { color: #fff }
+.gf-sub {
+  max-width: 34em;
+  font-size: 16px;
+  color: #c7c7c0;
+}
+.gf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.gf-card {
+  background: #141418;
+  border: 1px solid rgb(255 255 255 / .12);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .22s var(--ease), border-color .22s ease, box-shadow .22s ease;
+}
+.gf-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--yellow);
+  box-shadow: 0 20px 44px rgb(0 0 0 / .45);
+}
+.gf-media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid var(--yellow);
+}
+.gf-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: contrast(1.06);
+  transition: transform .4s var(--ease);
+}
+.gf-card:hover .gf-media img { transform: scale(1.04) }
+.gf-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.gf-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.gf-title-row h3 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 850;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.gf-price {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 850;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.gf-note {
+  font-size: 15px;
+  color: #d4d4ce;
+}
+.gf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.gf-meta span {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .08);
+  border: 1px solid rgb(255 255 255 / .12);
+  color: #f4f4ef;
+}
+.gf-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 12px 22px;
+}
+
+/* Gym Rules & Instalment Policy — matching PDF page 1 */
+.rules-band {
+  background: #101014;
+  color: #fff;
+  padding: clamp(56px, 7vw, 96px) 0;
+  border-top: 1px solid rgb(255 255 255 / .08);
+}
+.rules-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 3px solid var(--yellow);
+  margin-bottom: 28px;
+}
+.rules-head h2 { color: #fff }
+.rules-stripes {
+  display: inline-flex;
+  gap: 9px;
+  flex: none;
+  padding-bottom: 4px;
+}
+.rules-stripes i {
+  width: 12px;
+  height: 36px;
+  background: var(--yellow);
+  transform: skewX(-18deg);
+  border-radius: 2px;
+}
+.rules-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.rules-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: #17171d;
+  border: 1px solid rgb(255 255 255 / .09);
+  border-radius: 12px;
+}
+.rules-num {
+  font-size: 20px;
+  font-weight: 850;
+  color: var(--yellow);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.rules-text {
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: #ecece6;
+  font-weight: 560;
+}
+.rules-policy {
+  margin-top: 22px;
+  background: var(--yellow);
+  color: #0b0b0d;
+  border-radius: 16px;
+  padding: clamp(22px, 3.2vw, 32px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px 24px;
+  align-items: start;
+}
+.rules-policy-num {
+  font-size: clamp(26px, 3.6vw, 36px);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rules-policy h3 {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+  color: #0b0b0d;
+  margin-bottom: 8px;
+}
+.rules-policy-main {
+  font-size: 16px;
+  font-weight: 760;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+.rules-policy-ex {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #262620;
+}
+
+@media (max-width: 960px) {
+  .rules-list { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 680px) {
+  .gf-grid { grid-template-columns: 1fr; gap: 16px }
+  .gf-body { padding: 18px }
+  .gf-cta { width: 100%; justify-content: center }
+  .rules-list { grid-template-columns: 1fr; gap: 10px }
+  .rules-stripes { display: none }
+  .rules-policy { grid-template-columns: 1fr; gap: 8px }
+}

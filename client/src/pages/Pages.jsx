@@ -4,7 +4,7 @@ import Barbell from '../components/Barbell.jsx'
 import BmiCalculator from '../components/BmiCalculator.jsx'
 import { waLink } from '../components/Layout.jsx'
 import Modal from '../components/Modal.jsx'
-import { FaqSection, GymHighlights, PtTable, Reviews, TrainerRow, TrainingGrid, Visit } from '../components/Sections.jsx'
+import { FaqSection, GroupFitnessClasses, GymHighlights, GymRules, PtTable, Reviews, TrainerRow, TrainingGrid, Visit } from '../components/Sections.jsx'
 import { asset, rupees } from '../lib.js'
 import { useSite } from '../site.jsx'
 
@@ -22,8 +22,8 @@ export const Training = () => (
   <>
     <Head kicker="10+ programs" title="Training and facilities">Ten ways to train under one roof in Orlem. Filter by focus and click any program to see what to expect.</Head>
     <TrainingGrid />
+    <GroupFitnessClasses />
     <FaqSection />
-    <Visit />
   </>
 )
 
@@ -32,7 +32,6 @@ export const Trainers = () => (
     <Head kicker="Certified coaches" title="Meet your trainers">Four trainers on the floor, including a dedicated women’s trainer. Ask any of them for help with your form.</Head>
     <TrainerRow />
     <Reviews />
-    <Visit />
   </>
 )
 
@@ -40,9 +39,9 @@ export const PersonalTraining = () => (
   <>
     <Head kicker="1-to-1 coaching" title="Personal training">Your own trainer, a practical diet plan and a fixed number of sessions each month.</Head>
     <PtTable />
+    <GroupFitnessClasses />
     <TrainerRow><h2>Who you’ll train with</h2></TrainerRow>
     <FaqSection />
-    <Visit />
   </>
 )
 
@@ -104,6 +103,13 @@ export function Membership() {
               )}
               <div className="mem-snap-row">
                 <div>
+                  <strong>O.P.T.</strong>
+                  <small>Orientation &amp; floor guidance</small>
+                </div>
+                <span className="mem-snap-price">₹3,000</span>
+              </div>
+              <div className="mem-snap-row">
+                <div>
                   <strong>1 Day Pass</strong>
                   <small>Drop-in workout access</small>
                 </div>
@@ -111,9 +117,9 @@ export function Membership() {
               </div>
             </div>
             <div className="mem-snap-foot">
+              <span>AC Gym</span>
+              <span>Showers &amp; Lockers</span>
               <span>Free Parking</span>
-              <span>Steam &amp; Shower</span>
-              <span>Lockers &amp; CCTV</span>
             </div>
           </aside>
         </div>
@@ -192,9 +198,10 @@ export function Membership() {
         </div>
       </section>
 
+      <GroupFitnessClasses />
+      <GymRules />
       <BmiCalculator />
       <FaqSection />
-      <Visit />
     </>
   )
 }
@@ -307,9 +314,9 @@ export const About = () => (
       </div>
     </section>
     <GymHighlights />
+    <GymRules />
     <TrainerRow><h2>Your trainers</h2></TrainerRow>
     <FaqSection />
-    <Visit />
   </>
 )
 

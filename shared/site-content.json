@@ -21,9 +21,9 @@
     { "kind": "gym", "tier": "Silver", "months": 3, "price": 6999, "order": 6 },
     { "kind": "gym", "tier": "Silver", "months": 6, "price": 9999, "order": 7 },
     { "kind": "gym", "tier": "Silver", "months": 12, "price": 12999, "order": 8 },
-    { "kind": "pt", "tier": "Platinum", "months": 1, "price": 12000, "sessions": 24, "includes": "Kick boxing, functional training, diet plan", "order": 1 },
-    { "kind": "pt", "tier": "Gold", "months": 1, "price": 10000, "sessions": 24, "includes": "Functional training, diet plan", "order": 2 },
-    { "kind": "pt", "tier": "Silver", "months": 1, "price": 7000, "sessions": 12, "includes": "Functional training, diet plan", "order": 3 }
+    { "kind": "pt", "tier": "Platinum", "months": 1, "price": 12000, "sessions": 24, "includes": "HYROX, Diet plan, Functional training, Kickboxing, Workout plan, Mobility training, Flexibility training", "order": 1 },
+    { "kind": "pt", "tier": "Gold", "months": 1, "price": 10000, "sessions": 24, "includes": "HYROX, Diet plan, Functional training", "order": 2 },
+    { "kind": "pt", "tier": "Silver", "months": 1, "price": 7000, "sessions": 12, "includes": "HYROX, Diet plan, Functional training", "order": 3 }
   ],
   "trainers": [
     { "name": "Anthony", "role": "Trainer", "photo": "/img/trainers/anthony.webp", "order": 1 },

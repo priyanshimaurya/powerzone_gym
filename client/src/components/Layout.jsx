@@ -90,18 +90,6 @@ export default function Layout() {
       <footer className="pz-footer">
         <div className="ft-glow" aria-hidden="true" />
         <div className="wrap ft-inner">
-          <div className="ft-cta">
-            <div>
-              <span className="section-kicker light">Power Zone Gym · Open 24/7</span>
-              <h3>Ready to start your transformation?</h3>
-              <p className="ft-cta-sub">Visit our newly renovated 3,000 sq. ft. fitness center in Orlem, Malad West.</p>
-            </div>
-            <div className="ft-cta-acts">
-              <Link className="btn btn-sheen" to="/contact#enquiry">Book a free trial →</Link>
-              <a className="ft-ghost" href={`tel:+${s.whatsapp}`}>Call {s.phone}</a>
-            </div>
-          </div>
-
           <div className="ft-grid">
             <div className="ft-brand">
               <Link to="/" aria-label="Power Zone Gym home">

@@ -236,9 +236,9 @@ function buildIntents(site) {
     },
     {
       id: 'classes',
-      keys: ['zumba', 'yoga', 'crossfit', 'kickboxing', 'kick boxing', 'boxing', 'cardio', 'strength', 'class', 'classes', 'batch', 'group', 'dance', 'mobility', 'stretch', 'stretching', 'flexibility', 'functional', 'hiit', 'program', 'programs'],
+      keys: ['zumba', 'yoga', 'bollywood', 'arabic', 'crossfit', 'kickboxing', 'kick boxing', 'boxing', 'cardio', 'strength', 'class', 'classes', 'batch', 'group', 'dance', 'mobility', 'stretch', 'stretching', 'flexibility', 'functional', 'hiit', 'program', 'programs'],
       reply: {
-        text: 'We offer 10+ programs under one roof:\n• HYROX\n• Strength & Weight Training\n• Cardio & HIIT\n• Zumba dance workouts\n• CrossFit circuits\n• Kick Boxing\n• Yoga & Mobility\n• Personal Training & Nutrition Consulting\n\nAsk at the front desk or WhatsApp for today’s group class batch timings!',
+        text: 'We offer 10+ programs plus dedicated Group Fitness Classes:\n• Yoga — ₹2,999 (12 sessions · 1 month)\n• Zumba (+ Bollywood + Arabic) — ₹2,999 (12 sessions · 1 month)\n\nAlso available: HYROX, Strength & Weight Training, Cardio & HIIT, CrossFit, Kick Boxing, Personal Training & Nutrition Consulting.',
         links: [
           { label: 'Explore all programs', to: '/training' },
           { label: 'Ask class timings', href: waLink(s, 'Hi, please share Zumba, Yoga and Kick Boxing batch timings.') },
@@ -333,10 +333,13 @@ function buildIntents(site) {
     },
     {
       id: 'policy',
-      keys: ['freeze', 'pause', 'hold', 'stop', 'travel', 'refund', 'cancel', 'transfer', 'shift', 'extend', 'extension', 'renew', 'renewal', 'policy', 'rules'],
+      keys: ['freeze', 'pause', 'hold', 'stop', 'travel', 'refund', 'cancel', 'transfer', 'shift', 'extend', 'extension', 'renew', 'renewal', 'policy', 'rules', 'rule', 'etiquette', 'deodorant', 'jeans', 'slippers', 'flip flops', 'instalment', 'installment policy'],
       reply: {
-        text: 'Need to renew, check freeze/hold options for travel, or ask about membership policies? Speak directly with the front desk or message us on WhatsApp with your plan details — we’re happy to help!',
-        links: [{ label: 'WhatsApp front desk', href: waLink(s, 'Hi, I have a question about membership freeze / renewal policy.') }],
+        text: 'Key Gym Rules:\n• Return weights after use & do not drop weights on the floor\n• Use a towel, wipe equipment & use deodorant\n• Wear workout gear (no jeans, dresses, shirts or flip-flops)\n• Give advice only when asked & let others work in between sets\n\nInstalment Policy: If an instalment remains unpaid for 1 month, the gym deducts 1 month from your membership and closes the plan (e.g., pay ₹2,000 on a ₹5,000 plan and miss the next ₹2,000 for a month → plan closes after 1 month).',
+        links: [
+          { label: 'View rules & plans', to: '/membership' },
+          { label: 'WhatsApp front desk', href: waLink(s, 'Hi, I have a question about membership / instalment policy.') },
+        ],
       },
     },
     {

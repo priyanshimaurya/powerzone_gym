@@ -706,3 +706,118 @@ export function Visit({ heading: H = 'h2' }) {
     </section>
   )
 }
+
+const GROUP_CLASSES = [
+  {
+    id: 'yoga',
+    title: 'Yoga',
+    subtitle: 'Mobility, breathwork & flexibility',
+    img: '/img/training/yoga.webp',
+    sessions: '12 sessions',
+    duration: '1 month',
+    price: 2999,
+  },
+  {
+    id: 'zumba',
+    title: 'Zumba',
+    subtitle: '+ Bollywood + Arabic',
+    img: '/img/training/zumba.webp',
+    sessions: '12 sessions',
+    duration: '1 month',
+    price: 2999,
+  },
+]
+
+export function GroupFitnessClasses() {
+  return (
+    <section className="gf-band reveal" aria-labelledby="gf-heading">
+      <div className="wrap">
+        <div className="gf-head">
+          <div>
+            <span className="section-kicker light">Group fitness classes</span>
+            <h2 id="gf-heading">Yoga &amp; Zumba batches</h2>
+          </div>
+          <p className="gf-sub">High-energy dance workouts and calming mobility sessions — 12 guided sessions per month at one flat price.</p>
+        </div>
+
+        <div className="gf-grid">
+          {GROUP_CLASSES.map((c) => (
+            <article key={c.id} className="gf-card">
+              <div className="gf-media">
+                <img src={asset(c.img)} alt={`${c.title} class at Power Zone Gym`} loading="lazy" width="1000" height="660" />
+              </div>
+              <div className="gf-body">
+                <div className="gf-title-row">
+                  <h3>{c.title}</h3>
+                  <span className="gf-price">{rupees(c.price)}</span>
+                </div>
+                <p className="gf-note">{c.subtitle}</p>
+                <div className="gf-meta">
+                  <span>{c.sessions}</span>
+                  <span>{c.duration}</span>
+                </div>
+                <Link
+                  className="btn btn-sheen gf-cta"
+                  to="/contact#enquiry"
+                  state={{ interest: `${c.title} class (${c.sessions}, ${c.duration}, ${rupees(c.price)})` }}
+                >
+                  Join {c.title} →
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const GYM_RULES = [
+  'Return weights to the rack after use.',
+  'Use a towel and wipe down equipment after use.',
+  'Use deodorant to help prevent body odour.',
+  'Do not drop weights on the gym floor.',
+  'Wear suitable workout gear. Jeans, dresses, shirts and flip-flops are not allowed.',
+  'Give advice only when someone asks for it.',
+  'Avoid taking up several machines when others are waiting.',
+  'Be considerate of other members.',
+  'Let others use the equipment between your sets.',
+]
+
+export function GymRules() {
+  return (
+    <section className="rules-band reveal" aria-labelledby="rules-heading">
+      <div className="wrap">
+        <div className="rules-head">
+          <div>
+            <span className="section-kicker light">House etiquette</span>
+            <h2 id="rules-heading">Gym rules &amp; instalment policy</h2>
+          </div>
+          <span className="rules-stripes" aria-hidden="true"><i /><i /><i /></span>
+        </div>
+
+        <ol className="rules-list">
+          {GYM_RULES.map((rule, idx) => (
+            <li key={rule}>
+              <span className="rules-num">{String(idx + 1).padStart(2, '0')}</span>
+              <span className="rules-text">{rule}</span>
+            </li>
+          ))}
+        </ol>
+
+        <div className="rules-policy">
+          <div className="rules-policy-num">10</div>
+          <div>
+            <h3>Instalment Policy</h3>
+            <p className="rules-policy-main">
+              If an instalment remains unpaid for one month, the gym deducts one month from your membership and closes your plan.
+            </p>
+            <p className="rules-policy-ex">
+              For example, if you pay ₹2,000 towards a ₹5,000 plan and miss the next ₹2,000 payment for a month, you lose one month of membership and the plan closes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

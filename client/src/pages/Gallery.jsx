@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Visit } from '../components/Sections.jsx'
 import { asset } from '../lib.js'
 
 const PHOTOS = [
@@ -227,8 +226,6 @@ export default function Gallery() {
           </div>
         )}
       </dialog>
-
-      <Visit />
     </>
   )
 }

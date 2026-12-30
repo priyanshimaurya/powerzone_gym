@@ -1,7 +1,7 @@
 import Barbell from '../components/Barbell.jsx'
 import BmiCalculator from '../components/BmiCalculator.jsx'
 import Marquee from '../components/Marquee.jsx'
-import { AboutBand, FaqSection, PtTable, Reviews, TrainerRow, TrainingGrid, Visit } from '../components/Sections.jsx'
+import { AboutBand, FaqSection, GroupFitnessClasses, PtTable, Reviews, TrainerRow, TrainingGrid } from '../components/Sections.jsx'
 import WeeklyPlan from '../components/WeeklyPlan.jsx'
 import { useCountUp, useSpotlight } from '../hooks.js'
 import { asset } from '../lib.js'
@@ -103,9 +103,9 @@ export default function Home() {
       <BmiCalculator />
       <TrainerRow><h2>Your trainers</h2></TrainerRow>
       <PtTable><h2>One-to-one personal training</h2></PtTable>
+      <GroupFitnessClasses />
       <Reviews />
       <FaqSection />
-      <Visit />
     </>
   )
 }
